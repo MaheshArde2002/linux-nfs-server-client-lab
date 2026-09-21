@@ -1,0 +1,55 @@
+# Install NFS utilities
+yum install nfs-utils
+
+# Verify NFS packages
+rpm -qa | grep -i nfs
+
+# Create NFS shared directory
+mkdir -p /mnt/nfs-share
+
+# Create test file
+touch /mnt/nfs-share/MyResume.pdf
+
+# Check shared directory
+ls -l /mnt/nfs-share/
+
+# Configure NFS exports
+vim /etc/exports
+
+# Apply export configuration
+exportfs -arv
+
+# Verify exports
+exportfs -v
+
+# Start RPC Bind
+systemctl start rpcbind
+
+# Start NFS server
+systemctl start nfs-server
+
+# Enable services at boot
+systemctl enable rpcbind
+systemctl enable nfs-server
+
+# Check RPC Bind
+systemctl status rpcbind
+
+# Check NFS server
+systemctl status nfs-server
+
+# Allow NFS through firewall
+firewall-cmd --permanent --add-service=nfs
+
+# Allow RPC Bind through firewall
+firewall-cmd --permanent --add-service=rpc-bind
+
+# Allow Mountd through firewall
+firewall-cmd --permanent --add-service=mountd
+
+# Reload firewall
+firewall-cmd --reload
+
+# Verify firewall services
+firewall-cmd --list-services
+

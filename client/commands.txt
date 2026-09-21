@@ -1,0 +1,30 @@
+# Check routing/network configuration
+ip route list
+
+# Check NFS exports from server
+showmount -e 192.168.0.106
+
+# Create client mount point
+mkdir -p /mnt/data
+
+# Mount NFS share
+mount -t nfs 192.168.0.106:/mnt/nfs-share /mnt/data
+
+# Enter mounted directory
+cd /mnt/data
+
+# Check files
+ls -l
+
+# Verify NFS mount
+mount | grep nfs
+
+# Check filesystem
+df -hT
+
+# Test write access
+touch test.txt
+
+# Verify file
+ls -l
+
